@@ -92,6 +92,20 @@
   .board .best b { font-size: 20px; color: var(--ink); }
   .board.on { border-color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
   .board img { width: 44px; height: 44px; }
+  /* keep Play in view on short phones: the button row sticks to the bottom of the start card, and the board list gets tighter */
+  #startSheet .card { position: relative; }
+  .morerow { text-align: center; margin: 14px 0 0; font: 800 14px var(--body); }
+  .morelink { position: absolute; top: 18px; right: 20px; font: 800 13px var(--body); }
+  #startSheet .row { position: sticky; bottom: 0; margin: 12px -22px 0; padding: 10px 22px 6px; background: var(--cream); box-shadow: 0 -10px 12px -8px rgba(29, 24, 56, 0.18); }
+  @media (max-height: 720px) {
+    #startSheet .card { padding-top: 16px; }
+    #startSheet .logo { font-size: 38px; }
+    #startSheet .card > p { margin: 6px 0; font-size: 14px; line-height: 1.35; }
+    .boards { gap: 7px; margin: 10px 0 4px; }
+    .board { padding: 7px 12px; }
+    .board b { font-size: 20px; }
+    .board img { width: 34px; height: 34px; }
+  }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 8px; }
   .stat { background: #fff; border-radius: 16px; padding: 10px 4px; text-align: center; box-shadow: 0 2px 0 rgba(29, 24, 56, 0.08); }
   .stat b { display: block; font: 400 28px var(--display); color: var(--ink); }
@@ -156,6 +170,7 @@
 
 <div class="sheet" id="startSheet" hidden>
   <div class="card" role="dialog" aria-labelledby="startTitle">
+    <a class="morelink" href="https://games.stooplight.com/">More games</a>
     <h1 class="logo" id="startTitle">SPACE<span>JONG</span></h1>
     <p>Tap two matching tiles to send them off. A tile can move when nothing sits on it and its left or right side is open.</p>
     <div id="vsIntro" hidden></div>
@@ -196,6 +211,7 @@
     <input class="linkbox" id="linkBox" readonly hidden aria-label="Challenge link">
     <div class="row"><button class="btn go" id="challengeBtn">Challenge a friend</button></div>
     <div class="row"><button class="btn small" id="again">New deal</button><button class="btn small" id="pickBoard">Change board</button></div>
+    <p class="morerow"><a href="https://games.stooplight.com/">More games</a></p>
   </div>
 </div>
 
@@ -216,7 +232,7 @@
     <label class="switch" for="tFx"><span>Sound effects</span><input id="tFx" type="checkbox"></label>
     <label class="switch" for="tMusic"><span>Background music</span><input id="tMusic" type="checkbox"></label>
     <div class="panel">
-      <p>Brought to you by <a href="https://stooplight.com" target="_blank" rel="noopener">stooplight.com</a>, Vibe coded with Claude</p>
+      <p>Brought to you by <a href="https://stooplight.com" target="_blank" rel="noopener">stooplight.com</a>, Vibe coded with Claude · <a href="https://games.stooplight.com/">More games</a></p>
     </div>
     <details><summary>Image credits</summary>
       <p>Planet pictures come from Gravsling. Earth and the Moon use NASA-derived maps from the three.js examples; Mars, Jupiter, Venus, Mercury and the Sun use maps from threex.planets (Planet Pixel Emporium). Io, Titan, Triton, Ceres, Vesta, Charon and Pluto (USGS and NASA, CC0), Ganymede and Enceladus (CC0), Europa and Callisto (John van Vliet, CC BY 4.0), and Saturn, Uranus and Neptune (Solar System Scope, CC BY 4.0) come through the CosmoScout VR project. The black hole, the blue star and Kepler-16b are drawn from those maps. Tile symbols are drawn in the game.</p>
